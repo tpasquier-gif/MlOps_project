@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# MLflow local store (runs + registry + model files)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Data: versioned by DVC, not Git
+/data/raw
+/data/processed
+
+# Generated reports (the important ones are copied into docs/)
+/reports
+
+# Test scratch space
+tests/.tmp/
