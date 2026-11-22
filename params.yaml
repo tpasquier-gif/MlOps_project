@@ -1,0 +1,35 @@
+# Single place for every setting. Change values here, not in the code.
+
+# Months downloaded from the TLC. Not one continuous range on purpose:
+# Q1 2019 = normal demand (reference), Feb-Apr 2020 = COVID collapse (drift).
+# This keeps the download small (~470 MB); prepare.py never mixes the two periods.
+data:
+  months: ["2019-01", "2019-02", "2019-03", "2020-02", "2020-03", "2020-04"]
+
+# Reference period = what the model is trained on.
+# Training uses train_start..train_end, then is evaluated on valid_start..valid_end.
+# The split is always by time, never random.
+reference:
+  train_start: "2019-01-08"   # first week dropped: lag_168 needs 7 days of history
+  train_end: "2019-02-28"
+  valid_start: "2019-03-01"
+  valid_end: "2019-03-31"
+
+# Drift period = what changes later (COVID demand collapse).
+drift:
+  start: "2020-03-01"
+  end: "2020-04-30"
+
+model:
+  name: "taxi-demand"          # name in the MLflow Model Registry
+  max_iter: 200
+  learning_rate: 0.1
+  max_leaf_nodes: 31
+
+monitoring:
+  psi_threshold: 0.2           # PSI above this = significant distribution drift
+  error_ratio_threshold: 1.5   # live WAPE (error / demand) > 1.5 x validation WAPE = model drift
+  window_days: 7               # size of the window compared to the reference
+  silent_zone_min_mean: 5      # a zone with >= 5 pickups/h on average that drops to 0 = "silent zone"
+  retrain_lookback_days: 56    # retraining uses the most recent 8 weeks (adapts to the new regime)
+  retrain_holdout_days: 3      # last 3 days held out to compare challenger vs champion
