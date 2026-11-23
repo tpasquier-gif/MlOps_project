@@ -1,0 +1,65 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python scripts/download_data.py
+    deps:
+    - path: scripts/download_data.py
+      hash: md5
+      md5: f7218cf43d1137a3034e2c3ea90d434e
+      size: 1493
+    params:
+      params.yaml:
+        data:
+          months:
+          - 2019-01
+          - 2019-02
+          - 2019-03
+          - 2020-02
+          - 2020-03
+          - 2020-04
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 810695e99fb379e15bc5b2a69a7b79fe.dir
+      size: 470833122
+      nfiles: 6
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 810695e99fb379e15bc5b2a69a7b79fe.dir
+      size: 470833122
+      nfiles: 6
+    - path: src/prepare.py
+      hash: md5
+      md5: 8d3631252c28b5e97936d2c9365cce62
+      size: 3378
+    outs:
+    - path: data/processed/hourly.parquet
+      hash: md5
+      md5: 1a3b741be0bf3442f1c60e88883bcb54
+      size: 5394309
+  train:
+    cmd: python -m src.train --promote
+    deps:
+    - path: data/processed/hourly.parquet
+      hash: md5
+      md5: 1a3b741be0bf3442f1c60e88883bcb54
+      size: 5394309
+    - path: src/train.py
+      hash: md5
+      md5: 3cf7226b420c2bdca8cef54d779346e5
+      size: 4959
+    params:
+      params.yaml:
+        model:
+          name: taxi-demand
+          max_iter: 200
+          learning_rate: 0.1
+          max_leaf_nodes: 31
+        reference:
+          train_start: '2019-01-08'
+          train_end: '2019-02-28'
+          valid_start: '2019-03-01'
+          valid_end: '2019-03-31'
