@@ -71,7 +71,7 @@ If someone already pushed the data to the shared DVC remote, `dvc pull` replaces
 | **Roll back** to the previous version | `python -m src.registry rollback` then `curl -X POST localhost:8000/reload` |
 | Check drift on a week | `python -m src.monitoring.drift --start 2020-03-16` |
 | Drift check + retrain if needed | `python -m src.monitoring.retrain_trigger --start 2020-04-06` |
-| Inject an incident | `python -m src.monitoring.inject_drift --scenario silent_zones --start 2019-12-02` |
+| Inject an incident | `python -m src.monitoring.inject_drift --scenario silent_zones --start 2019-03-11` |
 
 All settings (dates, thresholds, model parameters) are in **`params.yaml`**.
 
