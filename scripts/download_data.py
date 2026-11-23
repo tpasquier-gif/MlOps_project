@@ -18,11 +18,10 @@ BASE_URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{mon
 RAW_DIR = ROOT / "data" / "raw"
 
 
-def main(start: str, end: str) -> None:
-    """Download every month between start and end that is not already in data/raw."""
+def main(months: list[str]) -> None:
+    """Download every month in the list that is not already in data/raw."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    for month in pd.period_range(start, end, freq="M"):
-        m = month.strftime("%Y-%m")
+    for m in months:
         out = RAW_DIR / f"yellow_tripdata_{m}.parquet"
         if out.exists():
             print(f"[skip] {out.name} already exists")
