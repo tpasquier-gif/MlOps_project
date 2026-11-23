@@ -145,8 +145,8 @@ curl -X POST localhost:8000/reload                           #    back to the ol
 
 | Member | Main area |
 |---|---|
-| … | Data pipeline + DVC |
-| … | Training + MLflow tracking |
-| … | API + tests |
-| … | Drift monitoring + retraining |
-| … | Rollback, incident report, docs |
+| Philomène Cholet | Data pipeline + DVC |
+| Robin Cacarié | Training + MLflow tracking |
+| Thomas Pasquier--Guillard | API + tests |
+| Inès Simond-Charbinat | Drift monitoring + retraining |
+| Lélia Hervy | Rollback, incident report, docs |
