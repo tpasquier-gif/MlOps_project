@@ -1,0 +1,27 @@
+# Reproducible pipeline: `dvc repro` runs every stage whose inputs changed.
+stages:
+  download:
+    cmd: python scripts/download_data.py
+    deps:
+      - scripts/download_data.py
+    params:
+      - data
+    outs:
+      - data/raw
+
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - data/raw
+      - src/prepare.py
+    outs:
+      - data/processed/hourly.parquet
+
+  train:
+    cmd: python -m src.train --promote
+    deps:
+      - data/processed/hourly.parquet
+      - src/train.py
+    params:
+      - model
+      - reference
